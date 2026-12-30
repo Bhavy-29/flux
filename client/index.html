@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07101a">
+  <title>FLUX — The Fractured World</title>
+  <link rel="stylesheet" href="/styles/main.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+  </script>
+</head>
+<body>
+  <main id="game-root" aria-label="FLUX game">
+    <div id="viewport"></div>
+    <section id="boot" class="panel">
+      <div class="eyebrow">AETHERIS // FRACTURE SECTOR 01</div>
+      <h1>FLUX</h1>
+      <p class="subtitle">THE FRACTURED WORLD</p>
+      <p class="tagline">SURVIVE. EVOLVE. DOMINATE.</p>
+      <div class="status-line"><span class="status-dot"></span><span id="connection-status">Connecting to match server…</span></div>
+      <div class="lobby-count"><strong id="player-count">0</strong><span> / 20 REAL PLAYERS</span></div>
+      <p id="lobby-message" class="muted">Waiting for at least 2 connected players to begin.</p>
+      <button id="enter-world" class="primary" disabled>CONNECTING</button>
+      <p class="controls">WASD move · Mouse look · Space jump · Shift sprint · Click to capture mouse</p>
+    </section>
+    <section id="hud" aria-live="polite" hidden>
+      <div class="hud-top"><div class="brand">FLUX<span> / SURVIVAL</span></div><div class="district" id="district-label">THE CORE</div><div class="match-clock" id="match-clock">LOBBY</div></div>
+      <div class="hud-bottom"><div class="energy"><i></i><span>FLUX ENERGY</span><b id="energy-value">0</b></div><div class="hint">WASD MOVE <span>·</span> SHIFT SPRINT <span>·</span> SPACE JUMP</div><button id="leave-match">LEAVE</button></div>
+    </section>
+    <div id="notice" role="status" hidden></div>
+    <div id="error-screen" class="error-screen" hidden></div>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
