@@ -1,0 +1,6 @@
+import * as THREE from 'three';
+export class CollectiblesSystem{
+ constructor(scene,network,onCollect){this.scene=scene;this.network=network;this.onCollect=onCollect;this.items=[];this.seed();}
+ seed(){const entries=[];for(let i=0;i<20;i++){const a=i*2.399,r=35+(i%4)*9;entries.push([Math.cos(a)*r,Math.sin(a)*r,5]);}for(let i=0;i<12;i++){const a=i*2.4;entries.push([-250+Math.cos(a)*105,Math.sin(a)*105,15]);entries.push([Math.cos(a)*105,250+Math.sin(a)*105,30]);entries.push([250+Math.cos(a)*110,Math.sin(a)*110,15]);entries.push([Math.cos(a)*105,-250+Math.sin(a)*105,30]);}entries.forEach(([x,z,value],i)=>{const s=value===5?.3:value===15?.5:.8,mesh=new THREE.Mesh(value===30?new THREE.OctahedronGeometry(s):new THREE.IcosahedronGeometry(s,1),new THREE.MeshStandardMaterial({color:value===30?0x9d5cff:0x42eaff,emissive:value===30?0x52129a:0x0789a9,emissiveIntensity:1.6,metalness:.35,roughness:.2}));mesh.position.set(x,1.2+(i%3)*.2,z);this.scene.add(mesh);this.items.push({id:`flux-${i}`,mesh,value,alive:true});});}
+ update(dt,t,player){for(const p of this.items){if(!p.alive)continue;p.mesh.rotation.y+=dt*.8;p.mesh.position.y+=Math.sin(t*2+p.value)*dt*.2;if(p.mesh.position.distanceTo(player.mesh.position)<1.8){p.alive=false;this.network.collect(p.id,p.value).then(r=>{if(r?.ok)this.onCollect(p.value);else p.alive=true;});p.mesh.visible=false;}}}
+}
