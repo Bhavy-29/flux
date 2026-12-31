@@ -5,7 +5,15 @@ export class ReactorComplex{
  build(){const g=this.group;
  cylinder(g,92,95,5,[0,2.5,0],mats.concrete,64);cylinder(g,78,80,2,[0,6,0],mats.dark,64);cylinder(g,72,72,1.6,[0,8,0],mats.steel,64);
  // Radial foundation ribs, plate segmentation, perimeter guardrail.
- for(let i=0;i<24;i++){const a=i*Math.PI/12,x=Math.sin(a),z=Math.cos(a);const rib=box(g,[70,1.3,2],[x*38,8.6,z*38],mats.steel);rib.rotation.y=a;const plate=box(g,[18,.12,5],[x*62,8.9,z*62],i%3?mats.dark:mats.steel);plate.rotation.y=a;}
+ for(let i=0;i<24;i++){
+    const a=i*Math.PI/12,x=Math.sin(a),z=Math.cos(a);
+    const rib=box(g,[70,1.3,2],[x*38,8.6,z*38],mats.steel);
+    rib.rotation.y=a;
+    // Structural bolts micro-detail
+    for(let j=-30; j<=30; j+=15) box(g,[.6,2,.6],[x*38+Math.cos(a)*j, 9.5, z*38+Math.sin(a)*j],mats.dark);
+    const plate=box(g,[18,.12,5],[x*62,8.9,z*62],i%3?mats.dark:mats.steel);
+    plate.rotation.y=a;
+ }
  const ringSpecs=[{r:60,t:3,y:65,s:.025},{r:47.5,t:2.5,y:52,s:-.036},{r:35,t:2,y:40,s:.052}];
  for(const q of ringSpecs){const rotor=new THREE.Group();rotor.position.y=q.y;for(let i=0;i<24;i++){const a=i*Math.PI/12;const seg=box(rotor,[q.r*.48,q.t,2.2],[Math.cos(a)*q.r,0,Math.sin(a)*q.r],i%3===0?mats.cyan:mats.steel);seg.rotation.y=-a;}const tor=new THREE.Mesh(new THREE.TorusGeometry(q.r,q.t/2,12,96),mats.dark);tor.rotation.x=Math.PI/2;rotor.add(tor);rotor.userData.speed=q.s;g.add(rotor);this.rotors.push(rotor);}
  // Four 90m braced towers with landings.
