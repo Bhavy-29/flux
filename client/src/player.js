@@ -73,6 +73,7 @@ export class PlayerSystem{
   this.lastNet=0;
   this.cooldowns={};
   this.jumpCount=0;
+  this.jumpForce=8.5;
  }
 
  update(dt,t){
@@ -97,7 +98,7 @@ export class PlayerSystem{
 
   // Jump logic
   if(this.input.down('Space') && this.grounded){
-   this.velocityY = 8.5;
+   this.velocityY = this.jumpForce;
    this.grounded = false;
   }
 
